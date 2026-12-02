@@ -7,6 +7,7 @@ Small, separate BepInEx mods for [TCG Card Shop Simulator](https://store.steampo
 | Mod | What it does | |
 |---|---|---|
 | **Tikiz Auto Day** | Opens the shop in the morning, pays the bills, switches the lights on in the evening and ends the day once the shop is empty | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2197) |
+| **Tikiz Rival Shop** | A second card shop opens in town. It makes a move every week, you answer, and the better shop wins market share and customers | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2198) |
 
 Version numbers start with the game version they were made for: `1.7.0.1` was made for game version 1.07.
 
@@ -22,8 +23,21 @@ The daily routine, done for you. Every part can be switched off on its own.
 
 Everything goes through the game's own buttons: the sign, the light switch, the bill screen, the report. Nothing is added to your save. The log (`BepInEx/LogOutput.log`) says what was done and, after closing time, what the end of the day is waiting for.
 
+## Tikiz Rival Shop
+A second card shop opens in town, and from now on you share the customers. Press **F9** for the rival window.
+
+- **A move every week.** The rival cuts prices on one group of goods, runs out of stock, runs an ad campaign, closes for renovation or has a quiet week. Each move changes how many customers come to you or what prices they accept, and a message tells you every morning.
+- **Market share.** Every evening the game's own numbers decide the day: the part of your visitors who left with a purchase or a game, against the rival's. Serve yours better and you win market share. More market share means more customers, less means fewer.
+- **Your answers.** Run your own ads (15 % more customers for three days, and the rival's campaign stops hurting you) or send a scout to learn next week's move today. Prices are your third answer: match a price cut and it does nothing to you.
+- **A result every week.** Win market share over the week, or defend a clear lead, and your suppliers pay a bonus, 4 % of the week's takings. Losing a week costs nothing but the customers you lost.
+- **Fair by design.** With 50 % market share and a quiet week the game is exactly as before. The rival tries harder the further ahead you are and eases off when you fall behind. Three levels of difficulty, and the strength of all effects goes from 0 to 200 %.
+
+The mod reads the game's daily report and changes two things only: how many customers the game lets in, and the market price a customer compares your price with. It keeps its own small file per shop name in `BepInEx/config`. Nothing is added to your save, and with the mod switched off or removed the game is as it was.
+
+Good to know: the rival belongs to the name of the shop, so two saves with the same shop name share one rival. Mods that set the number of customers themselves may overrule the effect on customers. English and German, following the language of the game.
+
 ## Settings
-`BepInEx/config/tikiz.tcg.autoday.cfg`, or in the game with any BepInEx configuration manager (usually F1).
+`BepInEx/config/tikiz.tcg.autoday.cfg` and `tikiz.tcg.rivalshop.cfg`, or in the game with any BepInEx configuration manager (usually F1).
 
 ## Install
 1. Install [BepInEx 5 (x64, Mono)](https://github.com/BepInEx/BepInEx/releases) into the game folder and start the game once. Made and tested with 5.4.23.6. The BepInEx packs on Nexus work too.
@@ -47,6 +61,8 @@ Needs the .NET SDK and BepInEx (in the game folder, or pass `-BepInEx <path to B
 # Deutsch
 
 **Tikiz Auto Day** nimmt dir den Tagesablauf ab: dreht morgens das Schild auf Geöffnet, zahlt Miete, Strom und Löhne, schaltet abends das Licht an und öffnet den Tagesbericht, sobald der Laden leer ist. Auf Wunsch geht es danach von selbst in den nächsten Tag, und die Uhr lässt sich schneller oder langsamer stellen. Jeder Teil ist einzeln abschaltbar.
+
+**Tikiz Rival Shop** bringt einen zweiten Kartenladen in die Stadt. Er macht jede Woche einen Zug (Preisaktion, Lieferengpass, Werbung, Umbau oder eine ruhige Woche), du antwortest mit eigener Werbung, einem Späher oder deinen Preisen. Wer seine Besucher besser bedient, gewinnt Marktanteil und damit Kunden, eine gewonnene Woche bringt einen Bonus. Fenster mit F9, Stärke und Schwierigkeit einstellbar, nichts wird im Spielstand gespeichert.
 
 **Installation:** [BepInEx 5 (x64, Mono)](https://github.com/BepInEx/BepInEx/releases) in den Spielordner, Spiel einmal starten, dann die Mod in den Spielordner entpacken. Zum Entfernen die DLL löschen.
 

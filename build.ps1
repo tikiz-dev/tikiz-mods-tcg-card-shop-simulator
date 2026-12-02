@@ -7,7 +7,7 @@ $sdk = Join-Path $env:ProgramFiles 'dotnet\sdk'
 $csc = (Get-ChildItem $sdk -Recurse -Filter csc.dll | Select-Object -Last 1).FullName
 if (-not $BepInEx) { $BepInEx = "$Game\BepInEx\core" }
 $refs = @(Get-ChildItem "$Game\Card Shop Simulator_Data\Managed\*.dll") + @(Get-Item "$BepInEx\BepInEx.dll", "$BepInEx\0Harmony.dll")
-foreach ($mod in 'AutoDay') {
+foreach ($mod in 'AutoDay', 'RivalShop') {
     $rsp = Join-Path $out "$mod.rsp"
     $lines = @('-nologo', '-target:library', '-nostdlib+', '-langversion:9', '-optimize+', '-deterministic+', '-debug-', "-out:`"$out\TikizTcg$mod.dll`"")
     $sources = @("$root\$mod\*.cs")
