@@ -9,6 +9,7 @@ Small, separate BepInEx mods for [TCG Card Shop Simulator](https://store.steampo
 | **Tikiz Auto Day** | Opens the shop in the morning, pays the bills, switches the lights on in the evening and ends the day once the shop is empty | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2197) |
 | **Tikiz Rival Shop** | A second card shop opens in town. It makes a move every week, you answer, and the better shop wins market share and customers | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2198) |
 | **Tikiz Haggle** | Customers who find a single card too expensive make an offer. You set the lowest price you accept | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2200) |
+| **Tikiz Supplier Deals** | Every day your supplier puts a few goods on offer, 10 to 30 % cheaper in the restock app | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2201) |
 
 Version numbers start with the game version they were made for: `1.7.0.1` was made for game version 1.07.
 
@@ -48,8 +49,18 @@ In the game a customer who finds a single card too expensive just walks on. With
 
 Only single cards on card tables are haggled over, and only cards priced above the market price. All numbers can be changed. Nothing is added to your save.
 
+## Tikiz Supplier Deals
+Every day your supplier puts a few goods on offer.
+
+- **Two deals a day** by default, 10 to 30 % off the supplier's price. The first one is for something that stands on your shelves, the others can be any goods you have a license for.
+- **In the restock app as usual.** The lower price is what the app shows and what you pay, for one box or a hundred.
+- **A message every morning** names the deals, and a key (F8) shows it again.
+- The deals follow from the shop name and the day, so loading a save does not reshuffle them. Nothing is added to your save.
+
+Number of deals and the size of the discounts can be changed.
+
 ## Settings
-`BepInEx/config/tikiz.tcg.autoday.cfg`, `tikiz.tcg.rivalshop.cfg` and `tikiz.tcg.haggle.cfg`, or in the game with any BepInEx configuration manager (usually F1).
+`BepInEx/config/tikiz.tcg.autoday.cfg`, `tikiz.tcg.rivalshop.cfg`, `tikiz.tcg.haggle.cfg` and `tikiz.tcg.supplierdeals.cfg`, or in the game with any BepInEx configuration manager (usually F1).
 
 ## Install
 1. Install [BepInEx 5 (x64, Mono)](https://github.com/BepInEx/BepInEx/releases) into the game folder and start the game once. Made and tested with 5.4.23.6. The BepInEx packs on Nexus work too.
@@ -77,6 +88,8 @@ Needs the .NET SDK and BepInEx (in the game folder, or pass `-BepInEx <path to B
 **Tikiz Rival Shop** bringt einen zweiten Kartenladen in die Stadt. Er macht jede Woche einen Zug (Preisaktion, Lieferengpass, Werbung, Umbau oder eine ruhige Woche), du antwortest mit eigener Werbung, einem Späher oder deinen Preisen. Wer seine Besucher besser bedient, gewinnt Marktanteil und damit Kunden, eine gewonnene Woche bringt einen Bonus. Fenster mit F9, Stärke und Schwierigkeit einstellbar, nichts wird im Spielstand gespeichert.
 
 **Tikiz Haggle** lässt Kunden handeln: Wem eine Einzelkarte zu teuer ist, der macht ein Angebot, statt weiterzugehen. Du legst fest, was du mindestens annimmst (Standard: Marktpreis) und wie viel Nachlass du höchstens gibst. Bei einer Einigung nimmt der Kunde die Karte und zahlt den ausgehandelten Preis ganz normal an der Kasse.
+
+**Tikiz Supplier Deals** bringt jeden Tag ein paar Angebote deines Lieferanten: standardmäßig zwei Waren, 10 bis 30 % billiger. Der gesenkte Preis steht in der Bestell-App und wird auch so berechnet. Morgens kommt eine Meldung, F8 zeigt sie noch einmal.
 
 **Installation:** [BepInEx 5 (x64, Mono)](https://github.com/BepInEx/BepInEx/releases) in den Spielordner, Spiel einmal starten, dann die Mod in den Spielordner entpacken. Zum Entfernen die DLL löschen.
 
