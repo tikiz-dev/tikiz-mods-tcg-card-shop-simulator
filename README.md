@@ -10,6 +10,7 @@ Small, separate BepInEx mods for [TCG Card Shop Simulator](https://store.steampo
 | **Tikiz Rival Shop** | A second card shop opens in town. It makes a move every week, you answer, and the better shop wins market share and customers | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2198) |
 | **Tikiz Haggle** | Customers who find a single card too expensive make an offer. You set the lowest price you accept | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2200) |
 | **Tikiz Supplier Deals** | Every day your supplier puts a few goods on offer, 10 to 30 % cheaper in the restock app | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2201) |
+| **Tikiz Bank** | A bank for your shop: savings account with daily interest, fixed deposits and a loan. Own window, or an app on the QOL ShopOS tablet | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2203) |
 
 Version numbers start with the game version they were made for: `1.7.0.1` was made for game version 1.07.
 
@@ -59,8 +60,19 @@ Every day your supplier puts a few goods on offer.
 
 Number of deals and the size of the discounts can be changed.
 
+## Tikiz Bank
+A bank for your card shop. F7 opens it in a window of its own.
+
+- **Savings account:** put cash in, take it out any time. 0.5 % a day, and interest earns interest.
+- **Fixed deposits:** lock money for 7, 14 or 28 days for +7 %, +17.5 % or +42 %. Paid into your savings account at the end. Breaking one early costs 2 % and the interest.
+- **Loan:** up to 500 per shop level for 5, 10 or 20 days at 2 % of the amount per day. A payment is taken every morning, from cash first, then from savings. A missed part stays owed with a 5 % surcharge. Paying off early costs the open part plus 2 %.
+- **Overview and morning message:** cash, savings, deposits, loan and net worth in one place, and a message each morning with what the bank booked.
+- **Optional tablet app:** with [QOL ShopOS](https://www.nexusmods.com/tcgcardshopsimulator/mods/1754) installed, a Tikiz Bank tile appears on the tablet (through the app interface ShopOS offers to other mods). Without ShopOS nothing changes.
+
+The account is kept in a small text file per shop name (`BepInEx/config/tikiz.tcg.bank.<shop name>.txt`). Nothing is added to your save, so loading an older save does not turn the bank back. Take your money out before you remove the mod. All rates can be changed.
+
 ## Settings
-`BepInEx/config/tikiz.tcg.autoday.cfg`, `tikiz.tcg.rivalshop.cfg`, `tikiz.tcg.haggle.cfg` and `tikiz.tcg.supplierdeals.cfg`, or in the game with any BepInEx configuration manager (usually F1).
+`BepInEx/config/tikiz.tcg.autoday.cfg`, `tikiz.tcg.rivalshop.cfg`, `tikiz.tcg.haggle.cfg`, `tikiz.tcg.supplierdeals.cfg` and `tikiz.tcg.bank.cfg`, or in the game with any BepInEx configuration manager (usually F1).
 
 ## Install
 1. Install [BepInEx 5 (x64, Mono)](https://github.com/BepInEx/BepInEx/releases) into the game folder and start the game once. Made and tested with 5.4.23.6. The BepInEx packs on Nexus work too.
