@@ -75,7 +75,7 @@ namespace Tikiz.Tcg.RivalShop
         {
             if (state == null || !on.Value) return;
             // Not over the end of day report, the message would cover its title
-            bool showMessage = toast.Value && !open && Time.unscaledTime < messageUntil && message.Length > 0 && !Reading();
+            bool showMessage = toast.Value && !open && Time.unscaledTime < messageUntil && message.Length > 0 && !Reading() && !ShopTablet.Up;
             if (!open && !showMessage) return;
             Styles();
             float k = Screen.height / 1080f;

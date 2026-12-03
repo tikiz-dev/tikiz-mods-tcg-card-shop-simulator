@@ -12,6 +12,9 @@ namespace Tikiz.Tcg.Bank
         private const string TabletGuid = "com.qolmods.shopos";
         private float openUntil;
         private Sprite tileIcon;
+        private bool tabletUp;
+        // With the mouse caught by the game no screen can be open, so a missed closing never hides a message for good
+        private bool TabletUp { get { return tabletUp && Cursor.lockState != CursorLockMode.Locked; } }
 
         private void Start()
         {
@@ -30,6 +33,9 @@ namespace Tikiz.Tcg.Bank
                 if (full != null) ok = full.Invoke(null, new object[] { "tikiz.tcg.bank", "main", "Tikiz Bank", tileIcon, tap, shown, new Color(0.16f, 0.55f, 0.86f, 1f) });
                 else if (plain != null) ok = plain.Invoke(null, new object[] { "tikiz.tcg.bank", "main", "Tikiz Bank", tileIcon, tap });
                 Logger.LogInfo(ok == null ? "ShopOS is installed, but its app interface has changed. The bank stays on its key." : "Tile on the ShopOS tablet: " + ok);
+                // While the tablet is up, the morning message stays out of its way
+                EventInfo opened = api.GetEvent("TabletOpened"), closed = api.GetEvent("TabletClosed");
+                if (opened != null && closed != null) { opened.AddEventHandler(null, new Action(() => tabletUp = true)); closed.AddEventHandler(null, new Action(() => tabletUp = false)); }
             }
             catch (Exception e) { Logger.LogWarning("No tile on the ShopOS tablet: " + e.Message); }
         }

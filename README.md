@@ -12,7 +12,7 @@ Small, separate BepInEx mods for [TCG Card Shop Simulator](https://store.steampo
 | **Tikiz Supplier Deals** | Every day your supplier puts a few goods on offer, 10 to 30 % cheaper in the restock app | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2201) |
 | **Tikiz Bank** | A bank for your shop: savings account with daily interest, fixed deposits and a loan. Own window, or an app on the QOL ShopOS tablet | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2203) |
 
-Version numbers start with the game version they were made for: `1.7.0.1` was made for game version 1.07.
+Version numbers start with the game version they were made for: `1.7.0.2` was made for game version 1.07.
 
 ## Tikiz Auto Day
 The daily routine, done for you. Every part can be switched off on its own.
@@ -34,6 +34,7 @@ A second card shop opens in town, and from now on you share the customers. Press
 - **Your answers.** Run your own ads (15 % more customers for three days, and the rival's campaign stops hurting you) or send a scout to learn next week's move today. Prices are your third answer: match a price cut and it does nothing to you.
 - **A result every week.** Win market share over the week, or defend a clear lead, and your suppliers pay a bonus, 4 % of the week's takings. Losing a week costs nothing but the customers you lost.
 - **Fair by design.** With 50 % market share and a quiet week the game is exactly as before. The rival tries harder the further ahead you are and eases off when you fall behind. Three levels of difficulty, and the strength of all effects goes from 0 to 200 %.
+- **Optional tablet app.** With [QOL ShopOS](https://www.nexusmods.com/tcgcardshopsimulator/mods/1754) installed, a Rival Shop tile appears on the tablet and opens the rival window. Without ShopOS nothing changes.
 
 The mod reads the game's daily report and changes two things only: how many customers the game lets in, and the market price a customer compares your price with. It keeps its own small file per shop name in `BepInEx/config`. Nothing is added to your save, and with the mod switched off or removed the game is as it was.
 
@@ -57,6 +58,7 @@ Every day your supplier puts a few goods on offer.
 - **In the restock app as usual.** The lower price is what the app shows and what you pay, for one box or a hundred.
 - **A message every morning** names the deals, and a key (F8) shows it again.
 - The deals follow from the shop name and the day, so loading a save does not reshuffle them. Nothing is added to your save.
+- **Optional tablet app.** With [QOL ShopOS](https://www.nexusmods.com/tcgcardshopsimulator/mods/1754) installed, a Supplier Deals tile on the tablet shows the deals of the day again.
 
 Number of deals and the size of the discounts can be changed.
 

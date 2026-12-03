@@ -27,7 +27,7 @@ namespace Tikiz.Tcg.Bank
 
     // A small bank for the shop: a savings account with daily interest, fixed deposits that pay more for locked money, and one loan at a time.
     // Money moves through the game's own money events. Nothing is added to the save, the bank keeps its own file per shop name.
-    [BepInPlugin("tikiz.tcg.bank", "Tikiz Bank", "1.7.0.1")]
+    [BepInPlugin("tikiz.tcg.bank", "Tikiz Bank", "1.7.0.2")]
     [BepInDependency("com.qolmods.shopos", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class Plugin : BaseUnityPlugin
     {

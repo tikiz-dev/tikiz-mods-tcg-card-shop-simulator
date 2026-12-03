@@ -67,7 +67,7 @@ namespace Tikiz.Tcg.Bank
         private void OnGUI()
         {
             if (!loaded || !on.Value) return;
-            bool showMessage = !open && Time.unscaledTime < messageUntil && message.Length > 0 && !Reading();
+            bool showMessage = !open && Time.unscaledTime < messageUntil && message.Length > 0 && !Reading() && !TabletUp;
             if (!open && !showMessage) return;
             Styles();
             float k = Screen.height / 1080f;

@@ -12,7 +12,8 @@ namespace Tikiz.Tcg.RivalShop
 {
     // A second card shop in town. Every week it makes a move that changes how many customers come and what prices they accept.
     // The daily numbers of the game decide who wins market share. Nothing is added to the save, the mod keeps its own file per save slot.
-    [BepInPlugin("tikiz.tcg.rivalshop", "Tikiz Rival Shop", "1.7.0.1")]
+    [BepInPlugin("tikiz.tcg.rivalshop", "Tikiz Rival Shop", "1.7.0.2")]
+    [BepInDependency("com.qolmods.shopos", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class Plugin : BaseUnityPlugin
     {
         private static readonly FieldInfo FinishLoading = AccessTools.Field(typeof(LightManager), "m_FinishLoading");
@@ -31,7 +32,8 @@ namespace Tikiz.Tcg.RivalShop
         // How often a customer's price check was shifted today, for the log
         internal static int Shifted;
 
-        private ConfigEntry<bool> on, toast;
+        private ConfigEntry<bool> on, toast, tablet;
+        private float openUntil;
         private ConfigEntry<string> rivalName, language, skill;
         private ConfigEntry<int> strength;
         private ConfigEntry<KeyboardShortcut> key;
@@ -60,15 +62,32 @@ namespace Tikiz.Tcg.RivalShop
             skill = Config.Bind("2. Difficulty", "Rival", "Normal", new ConfigDescription("How well the rival serves its customers. You win market share on days when you serve yours better.", new AcceptableValueList<string>("Easy", "Normal", "Hard")));
             strength = Config.Bind("2. Difficulty", "Strength of the effects", 100, new ConfigDescription("How strongly the rival's moves and the market share change your customers and the prices they accept, in percent. 0 keeps the game as it is and only shows the story.", new AcceptableValueRange<int>(0, 200)));
             toast = Config.Bind("3. Display", "Message at the start of the day", true, "Shows the rival's move and the market share for a few seconds each morning.");
+            tablet = Config.Bind("3. Display", "Tile on the ShopOS tablet", true, "Only if the mod QOL ShopOS is installed: puts the rival window on its tablet as an app. Needs a restart. The key works either way.");
             on.SettingChanged += (s, e) => applied = -1f;
             strength.SettingChanged += (s, e) => applied = -1f;
             new Harmony("tikiz.tcg.rivalshop").PatchAll(typeof(Patches));
             Logger.LogInfo("Tikiz Rival Shop ready");
         }
 
+        private void Start()
+        {
+            ShopTablet.Add(Logger, tablet.Value, "tikiz.tcg.rivalshop", "Rival Shop", TilePixel, () => { if (on.Value) openUntil = Time.unscaledTime + 3f; }, () => on.Value, new Color(0.84f, 0.36f, 0.16f, 1f));
+        }
+
+        // Two shop fronts side by side: yours filled, the rival's as an outline
+        private static bool TilePixel(int x, int y)
+        {
+            bool mine = (x >= 36 && x < 116 && y >= 48 && y < 128 && !(x >= 64 && x < 88 && y < 96)) || (y >= 128 && y < 180 && Mathf.Abs(x - 76) <= 180 - y);
+            bool wall = x >= 140 && x < 220 && y >= 48 && y < 128 && !(x >= 152 && x < 208 && y >= 60 && y < 128);
+            bool roof = y >= 128 && y < 180 && Mathf.Abs(x - 180) <= 180 - y && !(y >= 140 && Mathf.Abs(x - 180) <= 162 - y);
+            return mine || wall || roof;
+        }
+
         private void Update()
         {
             if (state != null && key.Value.IsDown()) Toggle();
+            // The tablet closes first and the game needs a moment to be back in the shop
+            if (openUntil > 0f) { if (open || Time.unscaledTime > openUntil) openUntil = 0f; else if (state != null) Toggle(); }
             if (Time.unscaledTime < next) return;
             next = Time.unscaledTime + 0.5f;
             try { Tick(); }

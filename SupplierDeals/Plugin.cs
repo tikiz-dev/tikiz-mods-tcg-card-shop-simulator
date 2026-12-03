@@ -11,7 +11,8 @@ namespace Tikiz.Tcg.SupplierDeals
 {
     // Every day the supplier puts a few goods on offer. The lower price is what the restock app shows and charges,
     // because it comes out of the game's own cost function. Nothing is stored: the deals follow from the shop name and the day.
-    [BepInPlugin("tikiz.tcg.supplierdeals", "Tikiz Supplier Deals", "1.7.0.1")]
+    [BepInPlugin("tikiz.tcg.supplierdeals", "Tikiz Supplier Deals", "1.7.0.2")]
+    [BepInDependency("com.qolmods.shopos", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
         private static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -23,7 +24,7 @@ namespace Tikiz.Tcg.SupplierDeals
         // While the game works out its own base prices the deals stay out of it
         internal static bool Quiet;
 
-        private ConfigEntry<bool> on, toast, shelves;
+        private ConfigEntry<bool> on, toast, shelves, tablet;
         private ConfigEntry<int> count, low, high;
         private ConfigEntry<string> language;
         private ConfigEntry<KeyboardShortcut> key;
@@ -47,10 +48,25 @@ namespace Tikiz.Tcg.SupplierDeals
             high = Config.Bind("2. Deals", "Largest discount", 30, new ConfigDescription("In percent of the supplier's price.", new AcceptableValueRange<int>(1, 90)));
             shelves = Config.Bind("2. Deals", "First deal for goods you sell", true, "The first deal of the day is for something that stands on your shelves, if there is anything. The others can be any goods you have a license for.");
             toast = Config.Bind("3. Display", "Message at the start of the day", true, "Shows today's deals for a few seconds each morning.");
+            tablet = Config.Bind("3. Display", "Tile on the ShopOS tablet", true, "Only if the mod QOL ShopOS is installed: a tile on its tablet shows the deals of the day again. Needs a restart. The key works either way.");
             on.SettingChanged += (s, e) => day = -1;
             count.SettingChanged += (s, e) => day = -1;
             new Harmony("tikiz.tcg.supplierdeals").PatchAll(typeof(Patches));
             Logger.LogInfo("Tikiz Supplier Deals ready");
+        }
+
+        private void Start()
+        {
+            ShopTablet.Add(Logger, tablet.Value, "tikiz.tcg.supplierdeals", "Supplier Deals", TilePixel, () => { if (Deals.Count > 0) messageUntil = Time.unscaledTime + 12f; }, () => on.Value, new Color(0.16f, 0.6f, 0.34f, 1f));
+        }
+
+        // A percent sign
+        private static bool TilePixel(int x, int y)
+        {
+            float a = Mathf.Sqrt((x - 84f) * (x - 84f) + (y - 180f) * (y - 180f)), b = Mathf.Sqrt((x - 172f) * (x - 172f) + (y - 76f) * (y - 76f));
+            bool rings = (a >= 20f && a < 36f) || (b >= 20f && b < 36f);
+            bool bar = y >= 48 && y < 208 && Mathf.Abs((x - 72f) * 144f - (y - 56f) * 112f) / 182.4f <= 10f;
+            return rings || bar;
         }
 
         private void Update()
@@ -137,7 +153,7 @@ namespace Tikiz.Tcg.SupplierDeals
                 log.Add(Name(pick) + " " + before.ToString("0.00", Inv) + " -> " + after.ToString("0.00", Inv) + " (" + pct + " %)");
             }
             message = (German() ? "Angebote deines Lieferanten heute: " : "Supplier deals today: ") + string.Join(", ", parts.ToArray())
-                + (German() ? ". Bestellen wie immer über das Telefon." : ". Order as usual on the phone.");
+                + (German() ? ". Bestellen wie immer in der Bestell-App." : ". Order as usual in the restock app.");
             messageUntil = toast.Value ? Time.unscaledTime + 12f : 0f;
             Logger.LogInfo("Day " + (day + 1) + " deals: " + string.Join(", ", log.ToArray()));
         }
@@ -151,7 +167,7 @@ namespace Tikiz.Tcg.SupplierDeals
 
         private void OnGUI()
         {
-            if (message.Length == 0 || Time.unscaledTime > messageUntil || Deals.Count == 0) return;
+            if (message.Length == 0 || Time.unscaledTime > messageUntil || Deals.Count == 0 || ShopTablet.Up) return;
             if (box == null || dark == null)
             {
                 dark = new Texture2D(1, 1); dark.SetPixel(0, 0, new Color(0.04f, 0.05f, 0.075f, 0.96f)); dark.Apply(); dark.hideFlags = HideFlags.HideAndDontSave;
