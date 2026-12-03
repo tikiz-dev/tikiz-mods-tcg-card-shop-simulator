@@ -8,6 +8,7 @@ Small, separate BepInEx mods for [TCG Card Shop Simulator](https://store.steampo
 |---|---|---|
 | **Tikiz Auto Day** | Opens the shop in the morning, pays the bills, switches the lights on in the evening and ends the day once the shop is empty | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2197) |
 | **Tikiz Rival Shop** | A second card shop opens in town. It makes a move every week, you answer, and the better shop wins market share and customers | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2198) |
+| **Tikiz Haggle** | Customers who find a single card too expensive make an offer. You set the lowest price you accept | [Nexus](https://www.nexusmods.com/tcgcardshopsimulator/mods/2200) |
 
 Version numbers start with the game version they were made for: `1.7.0.1` was made for game version 1.07.
 
@@ -36,8 +37,19 @@ The mod reads the game's daily report and changes two things only: how many cust
 
 Good to know: the rival belongs to the name of the shop, so two saves with the same shop name share one rival. Mods that set the number of customers themselves may overrule the effect on customers. English and German, following the language of the game.
 
+## Tikiz Haggle
+In the game a customer who finds a single card too expensive just walks on. With this mod some of them make an offer instead.
+
+- **Offers.** Half of the customers who leave a card for its price offer between 85 and 115 % of the market price, always below your price.
+- **Your rules.** You set the lowest price you accept (100 % of the market price by default) and the largest discount you give on your own price (50 %). An offer within your rules is a deal, everything else is refused without bothering you.
+- **A normal sale.** After a deal the customer takes the card and pays the agreed price at the cash counter. Report, experience and achievements count it like any other sale.
+- **Room to bargain.** Price your cards above the market: some customers pay your full price, others haggle and still pay the market price or more.
+- A short line at the lower left shows every haggled sale, and the log sums up each day.
+
+Only single cards on card tables are haggled over, and only cards priced above the market price. All numbers can be changed. Nothing is added to your save.
+
 ## Settings
-`BepInEx/config/tikiz.tcg.autoday.cfg` and `tikiz.tcg.rivalshop.cfg`, or in the game with any BepInEx configuration manager (usually F1).
+`BepInEx/config/tikiz.tcg.autoday.cfg`, `tikiz.tcg.rivalshop.cfg` and `tikiz.tcg.haggle.cfg`, or in the game with any BepInEx configuration manager (usually F1).
 
 ## Install
 1. Install [BepInEx 5 (x64, Mono)](https://github.com/BepInEx/BepInEx/releases) into the game folder and start the game once. Made and tested with 5.4.23.6. The BepInEx packs on Nexus work too.
@@ -63,6 +75,8 @@ Needs the .NET SDK and BepInEx (in the game folder, or pass `-BepInEx <path to B
 **Tikiz Auto Day** nimmt dir den Tagesablauf ab: dreht morgens das Schild auf Geöffnet, zahlt Miete, Strom und Löhne, schaltet abends das Licht an und öffnet den Tagesbericht, sobald der Laden leer ist. Auf Wunsch geht es danach von selbst in den nächsten Tag, und die Uhr lässt sich schneller oder langsamer stellen. Jeder Teil ist einzeln abschaltbar.
 
 **Tikiz Rival Shop** bringt einen zweiten Kartenladen in die Stadt. Er macht jede Woche einen Zug (Preisaktion, Lieferengpass, Werbung, Umbau oder eine ruhige Woche), du antwortest mit eigener Werbung, einem Späher oder deinen Preisen. Wer seine Besucher besser bedient, gewinnt Marktanteil und damit Kunden, eine gewonnene Woche bringt einen Bonus. Fenster mit F9, Stärke und Schwierigkeit einstellbar, nichts wird im Spielstand gespeichert.
+
+**Tikiz Haggle** lässt Kunden handeln: Wem eine Einzelkarte zu teuer ist, der macht ein Angebot, statt weiterzugehen. Du legst fest, was du mindestens annimmst (Standard: Marktpreis) und wie viel Nachlass du höchstens gibst. Bei einer Einigung nimmt der Kunde die Karte und zahlt den ausgehandelten Preis ganz normal an der Kasse.
 
 **Installation:** [BepInEx 5 (x64, Mono)](https://github.com/BepInEx/BepInEx/releases) in den Spielordner, Spiel einmal starten, dann die Mod in den Spielordner entpacken. Zum Entfernen die DLL löschen.
 
