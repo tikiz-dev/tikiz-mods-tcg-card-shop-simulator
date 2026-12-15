@@ -84,7 +84,7 @@ To remove a mod, delete its DLL.
 
 ## Good to know
 - Made for game version 1.07. A game update can break a mod. Make a backup of your save first: `%USERPROFILE%\AppData\LocalLow\OPNeonGames\Card Shop Simulator`.
-- The code and the texts were written with the help of an AI (Claude).
+- The code and the texts were written with the help of an AI.
 - Unofficial, not affiliated with the developers of the game. No game files are included.
 
 ## Build
@@ -107,4 +107,4 @@ Needs the .NET SDK and BepInEx (in the game folder, or pass `-BepInEx <path to B
 
 **Installation:** [BepInEx 5 (x64, Mono)](https://github.com/BepInEx/BepInEx/releases) in den Spielordner, Spiel einmal starten, dann die Mod in den Spielordner entpacken. Zum Entfernen die DLL löschen.
 
-**Wichtig:** gemacht für Spielversion 1.07. Spielupdates können die Mod stören, sichere vorher deinen Spielstand. Code und Texte sind mit Hilfe einer KI (Claude) entstanden. Inoffiziell, ohne Verbindung zu den Entwicklern, ohne Spieldateien.
+**Wichtig:** gemacht für Spielversion 1.07. Spielupdates können die Mod stören, sichere vorher deinen Spielstand. Code und Texte sind mit Hilfe einer KI entstanden. Inoffiziell, ohne Verbindung zu den Entwicklern, ohne Spieldateien.
