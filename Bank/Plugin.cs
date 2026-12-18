@@ -27,7 +27,7 @@ namespace Tikiz.Tcg.Bank
 
     // A small bank for the shop: a savings account with daily interest, fixed deposits that pay more for locked money, and one loan at a time.
     // Money moves through the game's own money events. Nothing is added to the save, the bank keeps its own file per shop name.
-    [BepInPlugin("tikiz.tcg.bank", "Tikiz Bank", "1.7.0.2")]
+    [BepInPlugin("tikiz.tcg.bank", "Tikiz Bank", "1.7.0.3")]
     [BepInDependency("com.qolmods.shopos", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed partial class Plugin : BaseUnityPlugin
     {
@@ -49,6 +49,8 @@ namespace Tikiz.Tcg.Bank
         private float next;
         private bool loaded, said;
         private string shop = "", file = "";
+        private string pending;
+        private float pendingSince;
 
         // The bank's books
         internal double Savings, EarnedTotal, PaidTotal;
@@ -108,8 +110,16 @@ namespace Tikiz.Tcg.Bank
             string lang = language.Value;
             German = lang == "Deutsch" || (lang == "Auto" && (I2.Loc.LocalizationManager.CurrentLanguage ?? "").IndexOf("German", StringComparison.OrdinalIgnoreCase) >= 0);
             string now = ShopKey();
-            if (!loaded) { shop = now; Load(); }
-            else if (now != shop) { shop = now; file = PathFor(shop); Store(); Logger.LogInfo("Shop renamed, the bank account moves to " + shop); }
+            if (!loaded) { shop = now; Load(); pending = null; CleanTypingLeftovers(); }
+            else if (now != shop)
+            {
+                // The shop name is typed letter by letter (18.12.2026, reported by lyonhart31: one bank file per letter,
+                // tikiz.tcg.bank.adv.txt, ...advan.txt, ...). The account moves only once the name has stayed the same for
+                // 5 seconds, and the old file goes with it instead of staying behind.
+                if (now != pending) { pending = now; pendingSince = Time.unscaledTime; }
+                else if (Time.unscaledTime - pendingSince >= 5f) { MoveAccount(now); pending = null; }
+            }
+            else pending = null;
             int today = CPlayerData.m_CurrentDay;
             if (today != day)
             {
@@ -141,6 +151,53 @@ namespace Tikiz.Tcg.Bank
         }
 
         private static string PathFor(string shopKey) { return Path.Combine(Paths.ConfigPath, "tikiz.tcg.bank." + shopKey + ".txt"); }
+
+        // The shop was renamed and the new name stands: the account is written under the new name, the old file is removed.
+        private void MoveAccount(string now)
+        {
+            string old = file;
+            shop = now;
+            file = PathFor(shop);
+            Store();
+            try { if (!string.IsNullOrEmpty(old) && old != file && File.Exists(old) && File.Exists(file)) File.Delete(old); }
+            catch (Exception e) { Logger.LogWarning("Bank could not remove " + old + ": " + e.Message); }
+            Logger.LogInfo("Shop renamed, the bank account moves to " + shop);
+            CleanTypingLeftovers();
+        }
+
+        // Files that versions up to 1.7.0.2 left while the name was typed: their name is the start of the current shop's
+        // name and they hold an empty account (nothing saved, nothing earned, no deposit, no loan). Only those are removed.
+        private void CleanTypingLeftovers()
+        {
+            try
+            {
+                string prefix = "tikiz.tcg.bank.";
+                foreach (string path in Directory.GetFiles(Paths.ConfigPath, prefix + "*.txt"))
+                {
+                    string name = Path.GetFileNameWithoutExtension(path);
+                    if (name.Length <= prefix.Length) continue;
+                    string key = name.Substring(prefix.Length);
+                    if (key == shop || !shop.StartsWith(key, StringComparison.Ordinal)) continue;
+                    if (!IsEmptyAccount(path)) continue;
+                    File.Delete(path);
+                    Logger.LogInfo("Removed an empty bank file left while the shop name was typed: " + Path.GetFileName(path));
+                }
+            }
+            catch (Exception e) { Logger.LogWarning("Bank could not clean up old files: " + e.Message); }
+        }
+
+        private static bool IsEmptyAccount(string path)
+        {
+            foreach (string raw in File.ReadAllLines(path, Encoding.UTF8))
+            {
+                int at = raw.IndexOf('=');
+                if (at < 1) continue;
+                string k = raw.Substring(0, at), v = raw.Substring(at + 1);
+                if (k == "deposit" || k == "loan") return false;
+                if ((k == "savings" || k == "earned" || k == "paid") && Math.Abs(P(v)) > 0.0001) return false;
+            }
+            return true;
+        }
 
         internal float FixedRate(int days) { return days <= 7 ? fix7.Value : days <= 14 ? fix14.Value : fix28.Value; }
         internal float LoanRate { get { return loanRate.Value; } }
