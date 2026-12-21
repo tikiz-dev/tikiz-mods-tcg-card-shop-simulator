@@ -11,7 +11,7 @@ namespace Tikiz.Tcg.SupplierDeals
 {
     // Every day the supplier puts a few goods on offer. The lower price is what the restock app shows and charges,
     // because it comes out of the game's own cost function. Nothing is stored: the deals follow from the shop name and the day.
-    [BepInPlugin("tikiz.tcg.supplierdeals", "Tikiz Supplier Deals", "1.7.0.2")]
+    [BepInPlugin("tikiz.tcg.supplierdeals", "Tikiz Supplier Deals", "1.7.0.3")]
     [BepInDependency("com.qolmods.shopos", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -120,9 +120,16 @@ namespace Tikiz.Tcg.SupplierDeals
             {
                 EItemType t = all[i].itemType;
                 if (t == EItemType.None || licensed.Contains(t) || !CPlayerData.GetIsItemLicenseUnlocked(i)) continue;
-                if (RestockManager.GetItemCost(t) <= 0f) continue;
+                if (Cost(t) <= 0f) continue;
                 licensed.Add(t);
             }
+            // Goods added by other mods (new card packs) are often not in the game's restock list or its licenses, and mods that
+            // remove the original goods leave little there (seen 17.12.2026: only one good left, so only one deal a day).
+            // Whatever stands on the shelves and has a supplier price counts as well.
+            int own = licensed.Count;
+            foreach (EItemType t in ShelfManager.GetItemTypeListOnShelf())
+                if (t != EItemType.None && !licensed.Contains(t) && Cost(t) > 0f) licensed.Add(t);
+            if (licensed.Count > own) Logger.LogInfo("Day " + (day + 1) + ": " + (licensed.Count - own) + " goods from the shelves added (not in the game's own list)");
             if (licensed.Count == 0) { Logger.LogInfo("Day " + (day + 1) + ": no licensed goods yet, no deals"); message = ""; return; }
             int seed = 23;
             foreach (char c in shop) seed = seed * 31 + c;
@@ -134,6 +141,7 @@ namespace Tikiz.Tcg.SupplierDeals
                     if (licensed.Contains(t) && !sold.Contains(t)) sold.Add(t);
             List<string> parts = new List<string>(), log = new List<string>();
             int want = Mathf.Min(count.Value, licensed.Count);
+            if (want < count.Value) Logger.LogInfo("Day " + (day + 1) + ": only " + licensed.Count + " goods with a supplier price, so " + want + " deal(s) instead of " + count.Value);
             for (int n = 0; n < want; n++)
             {
                 List<EItemType> pool = n == 0 && sold.Count > 0 ? sold : licensed;
@@ -156,6 +164,13 @@ namespace Tikiz.Tcg.SupplierDeals
                 + (German() ? ". Bestellen wie immer in der Bestell-App." : ". Order as usual in the restock app.");
             messageUntil = toast.Value ? Time.unscaledTime + 12f : 0f;
             Logger.LogInfo("Day " + (day + 1) + " deals: " + string.Join(", ", log.ToArray()));
+        }
+
+        // The game reads its price lists by the number of the good: a good of another mod can lie outside them
+        private static float Cost(EItemType t)
+        {
+            try { return RestockManager.GetItemCost(t); }
+            catch (Exception) { return 0f; }
         }
 
         internal static float Price(EItemType type, float price)
